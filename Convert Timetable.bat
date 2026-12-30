@@ -2,18 +2,18 @@
 setlocal EnableExtensions
 chcp 65001 >nul
 
-set "CLI=%~dp0timetable-converter\build\install\timetable-converter\bin\timetable-converter.bat"
+set "CLI=%~dp0TimetableConverter\TimetableConverter.exe"
 
 if not exist "%CLI%" (
-    echo [ERROR] Converter CLI not found at:
+    echo [ERROR] TimetableConverter.exe not found at:
     echo   %CLI%
-    echo Build it first with: cd /d "%~dp0timetable-converter" ^&^& gradlew.bat installDist
+    echo Make sure you extracted the entire zip folder before running.
     pause
     exit /b 1
 )
 
 if not "%~1"=="" (
-    call "%CLI%" %*
+    "%CLI%" %*
     exit /b %ERRORLEVEL%
 )
 
@@ -37,7 +37,7 @@ if not exist "%TEMP_LIST%" (
 set "EXIT_CODE=0"
 for /f "usebackq delims=" %%F in ("%TEMP_LIST%") do (
     if not "%%~F"=="" (
-        call "%CLI%" "%%~F"
+        "%CLI%" "%%~F"
         if errorlevel 1 set "EXIT_CODE=1"
     )
 )
